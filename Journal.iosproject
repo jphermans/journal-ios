@@ -94,6 +94,23 @@
       "prompt" : "\/ios-localization \nAdd full multi-language support to this app following the built-in\nios-localization standard. Add a language dropdown in Settings for the\n10 required locales, localize every user-facing string in\nLocalizable.xcstrings, and make language switching update the whole app\nimmediately including Arabic RTL.",
       "provider" : "Codex CLI (local)",
       "summary" : "7 source files"
+    },
+    {
+      "date" : "2026-12-22T16:48:56Z",
+      "files" : [
+        "Models\/JournalSettings.swift",
+        "Components\/PaperFeatureLocalization.swift",
+        "Components\/NotePaper.swift",
+        "Views\/SetupView.swift",
+        "Views\/TimelineView.swift",
+        "Views\/EntryEditorView.swift",
+        "version 1.2.0 → 2.0.0 (major task)"
+      ],
+      "iconChanged" : false,
+      "model" : "gpt-5.6-sol",
+      "prompt" : "add option to choose note backgrounds like lines, squares and other. Make sure the text is written or typed on the lines. In the setup add a pencil on\/off switch. Make it visible in main screen when pencil is on.",
+      "provider" : "Codex CLI (local)",
+      "summary" : "7 source files"
     }
   ],
   "aiBaseURL" : "codex-cli:\/\/local",
@@ -215,6 +232,6 @@
       "name" : "SwiftData Persistence"
     }
   ],
-  "version" : "1.2.0",
+  "version" : "2.0.0",
   "versionBumpedForTasks" : true
 }

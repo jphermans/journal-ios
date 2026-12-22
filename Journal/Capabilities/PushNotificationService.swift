@@ -6,6 +6,8 @@ import UserNotifications
 final class PushNotificationService {
     static let shared = PushNotificationService()
 
+    private var hasRequestedRemoteNotificationRegistration = false
+
     private init() {}
 
     func requestAuthorization() async throws -> Bool {
@@ -15,6 +17,11 @@ final class PushNotificationService {
     }
 
     func registerForRemoteNotifications() {
+        guard !hasRequestedRemoteNotificationRegistration else {
+            return
+        }
+
+        hasRequestedRemoteNotificationRegistration = true
         UIApplication.shared.registerForRemoteNotifications()
     }
 }
