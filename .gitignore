@@ -1,0 +1,11 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.build/
+*.ipa
+*.xcarchive
+.iosbuildassistant/
+.iosbuildassistant-backups/
+.swiftpm/
