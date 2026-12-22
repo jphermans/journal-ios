@@ -530,7 +530,7 @@ func Text(_ value: String) -> SwiftUI.Text {
 func Text<F>(
     _ input: F.FormatInput,
     format: F
-) -> SwiftUI.Text where F: FormatStyle, F.FormatOutput == String {
+) -> SwiftUI.Text where F: FormatStyle, F.FormatInput: Equatable, F.FormatOutput == String {
     SwiftUI.Text(input, format: format)
 }
 
