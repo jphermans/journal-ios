@@ -81,9 +81,7 @@ struct ContentView: View {
             )
         ) { _ in
             Task { @MainActor in
-                languageManager.refreshFromCloud()
-                store.refreshPrompt()
-                await store.refreshFromCloud()
+                await refreshCloudState()
                 await store.refreshNotificationPermission()
             }
         }
@@ -93,9 +91,17 @@ struct ContentView: View {
             )
         ) { _ in
             Task { @MainActor in
-                languageManager.refreshFromCloud()
-                store.refreshPrompt()
-                await store.refreshFromCloud()
+                await refreshCloudState()
+            }
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(
+                for: Notification.Name.NSUbiquityIdentityDidChange
+            )
+        ) { _ in
+            // Signing in or out of iCloud mid-session changes what key-value storage can read.
+            Task { @MainActor in
+                await refreshCloudState()
             }
         }
     }
@@ -130,6 +136,13 @@ struct ContentView: View {
             onOpenSetup: { showSetup = true },
             onOpenAbout: { showAbout = true }
         )
+    }
+
+    @MainActor
+    private func refreshCloudState() async {
+        languageManager.refreshFromCloud()
+        store.refreshPrompt()
+        await store.refreshFromCloud()
     }
 
     @MainActor
