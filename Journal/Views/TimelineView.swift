@@ -7,6 +7,8 @@ struct TimelineView: View {
     var onOpenSetup: () -> Void
     var onOpenAbout: () -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: Metric.l) {
@@ -57,6 +59,27 @@ struct TimelineView: View {
                 filterMenu
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                if store.settings.pencilEnabled {
+                    Button(action: onCompose) {
+                        SwiftUI.Label {
+                            SwiftUI.Text(
+                                verbatim: featureText("Pencil")
+                            )
+                        } icon: {
+                            Image(systemName: "pencil.tip.crop.circle")
+                        }
+                    }
+                    .keyboardShortcut(
+                        "n",
+                        modifiers: [.command, .shift]
+                    )
+                    .accessibilityLabel(
+                        SwiftUI.Text(
+                            verbatim: featureText("Start a Pencil note")
+                        )
+                    )
+                }
+
                 Button(action: onCompose) {
                     Label("New entry", systemImage: "square.and.pencil")
                 }
@@ -147,6 +170,10 @@ struct TimelineView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Metric.l)
+    }
+
+    private func featureText(_ source: String) -> String {
+        PaperFeatureLocalization.localized(source, locale: locale)
     }
 }
 

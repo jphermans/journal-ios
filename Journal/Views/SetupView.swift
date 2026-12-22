@@ -5,6 +5,7 @@ struct SetupView: View {
     @Bindable var store: JournalStore
     @Bindable var languageManager: LanguageManager
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var permissions = PermissionAccessService()
     @State private var syncStatus: ServiceStatus = .idle
 
@@ -15,6 +16,7 @@ struct SetupView: View {
                     introduction
                     languageSection
                     journalSection
+                    paperSection
                     reminderSection
                     calendarSection
                     syncSection
@@ -109,6 +111,63 @@ struct SetupView: View {
                 .font(.journalCaption)
                 .foregroundStyle(Color.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var paperSection: some View {
+        SectionCard(
+            title: featureText("Paper & Pencil"),
+            systemImage: "pencil.and.ruler"
+        ) {
+            Picker(selection: noteBackgroundBinding) {
+                ForEach(NoteBackgroundStyle.allCases) { style in
+                    SwiftUI.Label {
+                        SwiftUI.Text(
+                            verbatim: featureText(style.titleSource)
+                        )
+                    } icon: {
+                        Image(systemName: style.symbol)
+                    }
+                    .tag(style)
+                }
+            } label: {
+                SwiftUI.Text(
+                    verbatim: featureText("Note background")
+                )
+            }
+            .pickerStyle(.menu)
+            .frame(minHeight: 44)
+
+            NotePaperPreview(style: store.settings.noteBackground)
+
+            SwiftUI.Text(
+                verbatim: featureText(
+                    "Choose the paper used while typing and drawing. Typed text follows the ruled lines."
+                )
+            )
+            .font(.journalCaption)
+            .foregroundStyle(Color.inkSoft)
+            .fixedSize(horizontal: false, vertical: true)
+
+            Divider()
+                .overlay(Color.rule)
+
+            Toggle(isOn: pencilEnabledBinding) {
+                SwiftUI.Text(
+                    verbatim: featureText("Show Pencil on timeline")
+                )
+                .font(.journalBody)
+            }
+            .tint(Color.accent)
+
+            SwiftUI.Text(
+                verbatim: featureText(
+                    "When enabled, a Pencil button appears on the timeline so you can start a drawing note quickly."
+                )
+            )
+            .font(.journalCaption)
+            .foregroundStyle(Color.inkSoft)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -300,6 +359,28 @@ struct SetupView: View {
         )
     }
 
+    private var noteBackgroundBinding: Binding<NoteBackgroundStyle> {
+        Binding(
+            get: { store.settings.noteBackground },
+            set: { style in
+                updatePaperSettings {
+                    $0.noteBackground = style
+                }
+            }
+        )
+    }
+
+    private var pencilEnabledBinding: Binding<Bool> {
+        Binding(
+            get: { store.settings.pencilEnabled },
+            set: { enabled in
+                updatePaperSettings {
+                    $0.pencilEnabled = enabled
+                }
+            }
+        )
+    }
+
     private var reminderBinding: Binding<Bool> {
         Binding(
             get: { store.dailyReminderEnabled },
@@ -320,6 +401,21 @@ struct SetupView: View {
                 }
             }
         )
+    }
+
+    private func updatePaperSettings(
+        _ update: (inout JournalSettings) -> Void
+    ) {
+        var settings = store.settings
+        update(&settings)
+        store.settings = settings
+
+        // Existing settings persistence also saves and syncs all fields.
+        store.setShowsWritingPrompt(settings.showsWritingPrompt)
+    }
+
+    private func featureText(_ source: String) -> String {
+        PaperFeatureLocalization.localized(source, locale: locale)
     }
 
     @ViewBuilder

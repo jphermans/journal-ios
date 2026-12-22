@@ -26,14 +26,17 @@
 		9D38FC6688FC128F36EDDF3A /* JournalEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CED3A9E6F9D9633097CEBE1 /* JournalEntry.swift */; };
 		AE55BA8328447F6CBE63A573 /* PushNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351AAFFF687D6562734C22A0 /* PushNotificationService.swift */; };
 		B1C7C95E92D905FBE1264D3F /* AppCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1E71434AEA7DD081321E13 /* AppCapabilities.swift */; };
+		B83DEC223910BACF6E264CFD /* PaperFeatureLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D655A48A4064E546ECAD952 /* PaperFeatureLocalization.swift */; };
 		BF108459EB08F1C4F6B3639A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC7DDB84C57FE2DC6FF47FC9 /* Assets.xcassets */; };
 		DF98EBF4222CD2BFD6FD3C33 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FFAFFE28CBF208EFADAF55 /* SetupView.swift */; };
 		EEC3FF12ED7EF4109989A8E8 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B158E103BA24D9AEF8042F4 /* Localization.swift */; };
+		FC08F4B0414DA7456A3F9DF7 /* NotePaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DED29F88384ABAC449C370 /* NotePaper.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		1644E8806A1E14AA9999E5BE /* CameraAccessService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraAccessService.swift; sourceTree = "<group>"; };
 		1FFF2A31BE96867D4164EB51 /* JournalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalStore.swift; sourceTree = "<group>"; };
+		2D655A48A4064E546ECAD952 /* PaperFeatureLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperFeatureLocalization.swift; sourceTree = "<group>"; };
 		351AAFFF687D6562734C22A0 /* PushNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationService.swift; sourceTree = "<group>"; };
 		35D9AFC00EAD1DE596D78D84 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		3A5575D367CD075A59FA339C /* JournalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalApp.swift; sourceTree = "<group>"; };
@@ -42,6 +45,7 @@
 		60BC61B38B3E846539D82B82 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		630012E1CD627F2A9DF355BD /* EntryEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryEditorView.swift; sourceTree = "<group>"; };
 		63E4F62A3CF89908C6F72DDE /* NotificationPermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermissionService.swift; sourceTree = "<group>"; };
+		64DED29F88384ABAC449C370 /* NotePaper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotePaper.swift; sourceTree = "<group>"; };
 		66FFAFFE28CBF208EFADAF55 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		6B158E103BA24D9AEF8042F4 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		6F1E71434AEA7DD081321E13 /* AppCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCapabilities.swift; sourceTree = "<group>"; };
@@ -125,6 +129,8 @@
 				35D9AFC00EAD1DE596D78D84 /* DesignTokens.swift */,
 				500D7780D257CCD9C0057805 /* EntryRow.swift */,
 				6B158E103BA24D9AEF8042F4 /* Localization.swift */,
+				64DED29F88384ABAC449C370 /* NotePaper.swift */,
+				2D655A48A4064E546ECAD952 /* PaperFeatureLocalization.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -253,7 +259,9 @@
 				765D0A5EB4CA55F69C41F5D3 /* JournalSettings.swift in Sources */,
 				79FB6DF74C284144981BA2E5 /* JournalStore.swift in Sources */,
 				EEC3FF12ED7EF4109989A8E8 /* Localization.swift in Sources */,
+				FC08F4B0414DA7456A3F9DF7 /* NotePaper.swift in Sources */,
 				09BB0368628D51E4BBF232B0 /* NotificationPermissionService.swift in Sources */,
+				B83DEC223910BACF6E264CFD /* PaperFeatureLocalization.swift in Sources */,
 				2A5A71A0A6174C1B94DB491E /* PermissionAccessService.swift in Sources */,
 				137FC382391BD8E2F92A279F /* PhotoLibraryAccessService.swift in Sources */,
 				AE55BA8328447F6CBE63A573 /* PushNotificationService.swift in Sources */,
@@ -294,7 +302,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.jphsystems.Journal;
 				PRODUCT_NAME = Journal;
 				SDKROOT = iphoneos;
@@ -450,7 +458,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.jphsystems.Journal;
 				PRODUCT_NAME = Journal;
 				SDKROOT = iphoneos;
