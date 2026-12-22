@@ -1,6 +1,5 @@
 import Foundation
 import SwiftUI
-import UIKit
 
 enum EditorRoute: Identifiable {
     case new
@@ -32,6 +31,7 @@ struct ContentView: View {
     @State private var languageManager = LanguageManager()
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @State private var editorRoute: EditorRoute?
     @State private var showSetup = false
     @State private var showAbout = false
@@ -75,11 +75,9 @@ struct ContentView: View {
         .sheet(isPresented: $showAbout) {
             AboutView(store: store)
         }
-        .onReceive(
-            NotificationCenter.default.publisher(
-                for: UIApplication.willEnterForegroundNotification
-            )
-        ) { _ in
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+
             Task { @MainActor in
                 await refreshCloudState()
                 await store.refreshNotificationPermission()
