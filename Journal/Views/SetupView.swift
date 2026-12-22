@@ -3,6 +3,7 @@ import UIKit
 
 struct SetupView: View {
     @Bindable var store: JournalStore
+    @Bindable var languageManager: LanguageManager
     @Environment(\.dismiss) private var dismiss
     @State private var permissions = PermissionAccessService()
     @State private var syncStatus: ServiceStatus = .idle
@@ -12,6 +13,7 @@ struct SetupView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Metric.l) {
                     introduction
+                    languageSection
                     journalSection
                     reminderSection
                     calendarSection
@@ -53,6 +55,29 @@ struct SetupView: View {
         .paperCard()
     }
 
+    private var languageSection: some View {
+        SectionCard(title: "Language", systemImage: "globe") {
+            Picker("App language", selection: languageBinding) {
+                ForEach(AppLanguage.allCases) { language in
+                    Text(language.nativeName)
+                        .tag(language)
+                }
+            }
+            .pickerStyle(.menu)
+            .frame(minHeight: 44)
+
+            Text("Journal updates immediately when you choose a language. Arabic also uses a right-to-left layout.")
+                .font(.journalCaption)
+                .foregroundStyle(Color.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text("The language selection is saved on this device and syncs through iCloud when it is available.")
+                .font(.journalCaption)
+                .foregroundStyle(Color.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     private var journalSection: some View {
         SectionCard(title: "Journal", systemImage: "book") {
             Toggle("Show today's writing prompt", isOn: writingPromptBinding)
@@ -70,8 +95,11 @@ struct SetupView: View {
 
                 Picker("Timeline when Journal opens", selection: startingTimelineBinding) {
                     ForEach(StartingTimeline.allCases) { option in
-                        Label(option.title, systemImage: option.symbol)
-                            .tag(option)
+                        Label(
+                            JournalLocalization.localized(option.title),
+                            systemImage: option.symbol
+                        )
+                        .tag(option)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -118,13 +146,13 @@ struct SetupView: View {
         SectionCard(title: "Calendar actions", systemImage: "calendar.badge.plus") {
             Picker("Calendar access", selection: calendarAccessBinding) {
                 ForEach(CalendarAccessPreference.allCases) { preference in
-                    Text(preference.title)
+                    Text(JournalLocalization.localized(preference.title))
                         .tag(preference)
                 }
             }
             .pickerStyle(.menu)
 
-            Text(store.settings.calendarAccess.explanation)
+            Text(JournalLocalization.localized(store.settings.calendarAccess.explanation))
                 .font(.journalCaption)
                 .foregroundStyle(Color.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
@@ -226,6 +254,22 @@ struct SetupView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
         }
+    }
+
+    private var languageBinding: Binding<AppLanguage> {
+        Binding(
+            get: { languageManager.selectedLanguage },
+            set: { language in
+                languageManager.select(language)
+                store.refreshPrompt()
+
+                if store.dailyReminderEnabled {
+                    Task {
+                        await store.setReminderTime(store.reminderTime)
+                    }
+                }
+            }
+        )
     }
 
     private var writingPromptBinding: Binding<Bool> {

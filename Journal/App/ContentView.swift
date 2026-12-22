@@ -29,6 +29,7 @@ struct ContentView: View {
     private static let splashSeconds: TimeInterval = 2.5
 
     @State private var store = JournalStore()
+    @State private var languageManager = LanguageManager()
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editorRoute: EditorRoute?
@@ -48,6 +49,9 @@ struct ContentView: View {
                     .transition(.opacity)
             }
         }
+        .environment(\.locale, languageManager.locale)
+        .environment(\.layoutDirection, languageManager.layoutDirection)
+        .id(languageManager.selectedLanguage.id)
         .animation(
             reduceMotion ? nil : .easeInOut(duration: 0.35),
             value: showsSplash
@@ -63,7 +67,10 @@ struct ContentView: View {
             EntryEditorView(store: store, entry: route.entry)
         }
         .sheet(isPresented: $showSetup) {
-            SetupView(store: store)
+            SetupView(
+                store: store,
+                languageManager: languageManager
+            )
         }
         .sheet(isPresented: $showAbout) {
             AboutView(store: store)
@@ -74,6 +81,7 @@ struct ContentView: View {
             )
         ) { _ in
             Task { @MainActor in
+                languageManager.refreshFromCloud()
                 store.refreshPrompt()
                 await store.refreshFromCloud()
                 await store.refreshNotificationPermission()
@@ -85,6 +93,8 @@ struct ContentView: View {
             )
         ) { _ in
             Task { @MainActor in
+                languageManager.refreshFromCloud()
+                store.refreshPrompt()
                 await store.refreshFromCloud()
             }
         }

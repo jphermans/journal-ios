@@ -13,12 +13,18 @@ enum Mood: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var label: String {
         switch self {
-        case .grateful: return "Grateful"
-        case .steady: return "Steady"
-        case .curious: return "Curious"
-        case .energized: return "Energized"
-        case .tired: return "Tired"
-        case .heavy: return "Heavy"
+        case .grateful:
+            return JournalLocalization.localized("Grateful")
+        case .steady:
+            return JournalLocalization.localized("Steady")
+        case .curious:
+            return JournalLocalization.localized("Curious")
+        case .energized:
+            return JournalLocalization.localized("Energized")
+        case .tired:
+            return JournalLocalization.localized("Tired")
+        case .heavy:
+            return JournalLocalization.localized("Heavy")
         }
     }
 
@@ -53,9 +59,12 @@ enum TimelineFilter: Hashable, Identifiable, CaseIterable {
 
     var title: String {
         switch self {
-        case .all: return "All entries"
-        case .recent: return "Last 7 days"
-        case .mood(let mood): return mood.label
+        case .all:
+            return JournalLocalization.localized("All entries")
+        case .recent:
+            return JournalLocalization.localized("Last 7 days")
+        case .mood(let mood):
+            return mood.label
         }
     }
 
@@ -87,7 +96,9 @@ struct JournalEntry: Identifiable, Codable, Hashable {
             .first
             .map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
         if firstLine.isEmpty {
-            return photoFiles.isEmpty ? "Untitled entry" : "Photo entry"
+            return JournalLocalization.localized(
+                photoFiles.isEmpty ? "Untitled entry" : "Photo entry"
+            )
         }
         return firstLine.count > 48 ? String(firstLine.prefix(48)) + "…" : firstLine
     }
@@ -132,7 +143,7 @@ enum JournalPrompt {
     static func prompt(for date: Date) -> String {
         guard !all.isEmpty else { return "" }
         let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
-        return all[abs(day) % all.count]
+        return JournalLocalization.localized(all[abs(day) % all.count])
     }
 }
 

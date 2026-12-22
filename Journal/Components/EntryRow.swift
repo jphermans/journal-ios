@@ -26,23 +26,36 @@ struct EntryRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Metric.m)
-        .background(Color.surface, in: RoundedRectangle(cornerRadius: Metric.cardRadius, style: .continuous))
+        .background(
+            Color.surface,
+            in: RoundedRectangle(
+                cornerRadius: Metric.cardRadius,
+                style: .continuous
+            )
+        )
         .overlay(
-            RoundedRectangle(cornerRadius: Metric.cardRadius, style: .continuous)
-                .strokeBorder(Color.rule, lineWidth: 1)
+            RoundedRectangle(
+                cornerRadius: Metric.cardRadius,
+                style: .continuous
+            )
+            .strokeBorder(Color.rule, lineWidth: 1)
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
     }
 
-    @ViewBuilder private var accessories: some View {
+    @ViewBuilder
+    private var accessories: some View {
         let hasPhotos = !entry.photoFiles.isEmpty
         let hasVoice = entry.voiceFile != nil
+
         if hasPhotos || hasVoice {
             HStack(spacing: Metric.s) {
                 if hasPhotos {
                     Label("\(entry.photoFiles.count)", systemImage: "photo")
+                        .accessibilityLabel(localizedPhotoCount)
                 }
+
                 if hasVoice {
                     Label("Voice note", systemImage: "waveform")
                 }
@@ -53,11 +66,37 @@ struct EntryRow: View {
         }
     }
 
+    private var localizedPhotoCount: String {
+        let key = entry.photoFiles.count == 1
+            ? "count.photo.one"
+            : "count.photo.other"
+        return JournalLocalization.format(
+            key,
+            "\(entry.photoFiles.count)"
+        )
+    }
+
     private var accessibilityText: String {
-        var parts = ["Mood \(entry.mood.label)", entry.displayTitle]
-        if !entry.preview.isEmpty { parts.append(entry.preview) }
-        if !entry.photoFiles.isEmpty { parts.append("\(entry.photoFiles.count) photos") }
-        if entry.voiceFile != nil { parts.append("Voice note") }
+        var parts = [
+            JournalLocalization.format(
+                "accessibility.mood",
+                entry.mood.label
+            ),
+            entry.displayTitle
+        ]
+
+        if !entry.preview.isEmpty {
+            parts.append(entry.preview)
+        }
+
+        if !entry.photoFiles.isEmpty {
+            parts.append(localizedPhotoCount)
+        }
+
+        if entry.voiceFile != nil {
+            parts.append(JournalLocalization.localized("Voice note"))
+        }
+
         return parts.joined(separator: ". ")
     }
 }

@@ -43,9 +43,21 @@ extension Mood {
 }
 
 extension Font {
-    static let journalDisplay = Font.system(.largeTitle, design: .serif, weight: .semibold)
-    static let journalTitle = Font.system(.title2, design: .serif, weight: .semibold)
-    static let journalHeading = Font.system(.headline, design: .serif, weight: .semibold)
+    static let journalDisplay = Font.system(
+        .largeTitle,
+        design: .serif,
+        weight: .semibold
+    )
+    static let journalTitle = Font.system(
+        .title2,
+        design: .serif,
+        weight: .semibold
+    )
+    static let journalHeading = Font.system(
+        .headline,
+        design: .serif,
+        weight: .semibold
+    )
     static let journalBody = Font.system(.body)
     static let journalReading = Font.system(.body, design: .serif)
     static let journalCaption = Font.system(.caption, weight: .medium)
@@ -66,10 +78,19 @@ struct PaperCard: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(Metric.m)
-            .background(Color.surface, in: RoundedRectangle(cornerRadius: Metric.cardRadius, style: .continuous))
+            .background(
+                Color.surface,
+                in: RoundedRectangle(
+                    cornerRadius: Metric.cardRadius,
+                    style: .continuous
+                )
+            )
             .overlay(
-                RoundedRectangle(cornerRadius: Metric.cardRadius, style: .continuous)
-                    .strokeBorder(Color.rule, lineWidth: 1)
+                RoundedRectangle(
+                    cornerRadius: Metric.cardRadius,
+                    style: .continuous
+                )
+                .strokeBorder(Color.rule, lineWidth: 1)
             )
     }
 }
@@ -85,7 +106,11 @@ struct SectionCard<Content: View>: View {
     let systemImage: String
     let content: Content
 
-    init(title: String, systemImage: String, @ViewBuilder content: () -> Content) {
+    init(
+        title: String,
+        systemImage: String,
+        @ViewBuilder content: () -> Content
+    ) {
         self.title = title
         self.systemImage = systemImage
         self.content = content()
@@ -114,11 +139,17 @@ struct StampBadge: View {
             .frame(width: size, height: size)
             .background(
                 mood.tint.opacity(0.12),
-                in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
+                in: RoundedRectangle(
+                    cornerRadius: size * 0.3,
+                    style: .continuous
+                )
             )
             .overlay(
-                RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
-                    .strokeBorder(mood.tint.opacity(0.35), lineWidth: 1)
+                RoundedRectangle(
+                    cornerRadius: size * 0.3,
+                    style: .continuous
+                )
+                .strokeBorder(mood.tint.opacity(0.35), lineWidth: 1)
             )
             .accessibilityHidden(true)
     }
@@ -144,11 +175,20 @@ struct MoodChip: View {
                 Capsule().fill(isSelected ? mood.tint : Color.surface)
             )
             .overlay(
-                Capsule().strokeBorder(isSelected ? Color.clear : Color.rule, lineWidth: 1)
+                Capsule().strokeBorder(
+                    isSelected ? Color.clear : Color.rule,
+                    lineWidth: 1
+                )
             )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Mood: \(mood.label)")
+        .hoverEffect(.highlight)
+        .accessibilityLabel(
+            JournalLocalization.format(
+                "accessibility.mood",
+                mood.label
+            )
+        )
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
