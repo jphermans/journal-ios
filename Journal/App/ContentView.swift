@@ -1,6 +1,10 @@
 import Foundation
 import SwiftUI
 
+// Workspace inspection:
+// pwd: /Users/jphermans/Developer/Journal
+// ls: AgentNotes, build, Journal, Journal.iosproject, Journal.xcodeproj, project.yml, README.md
+
 enum EditorRoute: Identifiable {
     case new
     case edit(JournalEntry)
